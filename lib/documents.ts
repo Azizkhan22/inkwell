@@ -89,10 +89,13 @@ export function toDetail(document: DocumentSummary & { content?: string }, role:
   return { ...document, content: document.content ?? "", permissions: permissionsFor(role) };
 }
 
-export async function createDocument(ownerId: string, title?: string): Promise<DocumentSummary> {
+export async function createDocument(
+  ownerId: string,
+  fields: { title?: string; content?: string } = {},
+): Promise<DocumentSummary> {
   const { data, error } = await db()
     .from("documents")
-    .insert({ owner_id: ownerId, ...(title ? { title } : {}) })
+    .insert({ owner_id: ownerId, ...fields })
     .select(SUMMARY_COLUMNS)
     .single();
   if (error) throw new Error(`Failed to create document: ${error.message}`);

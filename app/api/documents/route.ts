@@ -27,7 +27,7 @@ export function POST(request: Request) {
     const parsed = createDocumentSchema.safeParse(body);
     if (!parsed.success) return jsonError(400, firstIssue(parsed.error));
 
-    const document = await createDocument(user.id, parsed.data.title);
+    const document = await createDocument(user.id, parsed.data);
     return NextResponse.json({ document }, { status: 201 });
   });
 }

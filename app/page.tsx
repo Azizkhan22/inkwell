@@ -1,5 +1,6 @@
 import { AppHeader } from "@/components/AppHeader";
 import { DocumentRow } from "@/components/DocumentRow";
+import { ImportButton } from "@/components/ImportButton";
 import { NewDocumentButton } from "@/components/NewDocumentButton";
 import { listDocumentsForUser } from "@/lib/documents";
 import { requireUser } from "@/lib/session";
@@ -21,7 +22,10 @@ export default async function DashboardPage() {
             <p className="text-sm text-ink-muted">Hi, {user.name}</p>
             <h1 className="font-display text-4xl font-medium text-ink">Your documents</h1>
           </div>
-          <NewDocumentButton />
+          <div className="flex flex-wrap items-start gap-3">
+            <ImportButton />
+            <NewDocumentButton />
+          </div>
         </div>
 
         <DocumentSection

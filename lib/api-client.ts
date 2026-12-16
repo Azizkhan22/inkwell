@@ -45,3 +45,18 @@ export const addShare = (documentId: string, email: string) =>
 
 export const removeShare = (documentId: string, userId: string) =>
   send("DELETE", `/api/documents/${documentId}/shares/${userId}`, undefined, "Couldn't remove access.");
+
+/** Uploads a file to create a new document from it. */
+export async function importFile(file: File): Promise<ApiResult<{ document: DocumentSummary }>> {
+  const form = new FormData();
+  form.append("file", file);
+  try {
+    const response = await fetch("/api/documents/import", { method: "POST", body: form });
+    const data: unknown = await response.json().catch(() => null);
+    if (response.ok) return { ok: true, data: data as { document: DocumentSummary } };
+    const message = (data as { error?: unknown } | null)?.error;
+    return { ok: false, error: typeof message === "string" ? message : "Couldn't import the file." };
+  } catch {
+    return { ok: false, error: NETWORK_ERROR };
+  }
+}
