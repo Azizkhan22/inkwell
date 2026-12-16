@@ -1,31 +1,63 @@
 # Inkwell
 
-A lightweight, real-time collaborative document editor.
+A lightweight collaborative document editor: create and edit rich-text documents,
+import files, and share them with other users. See [ARCHITECTURE.md](ARCHITECTURE.md)
+for the full plan and scope.
 
-Inkwell lets several people write in the same document at once, with changes
-syncing instantly and merging cleanly — without the weight of a full office suite.
-
-## Goals
-
-- **Lightweight** — fast to load, minimal dependencies, simple to self-host.
-- **Real-time collaboration** — concurrent editing with conflict-free merging (CRDT-based).
-- **Presence** — see who is in the document and where their cursor is.
-- **Offline-friendly** — keep editing while disconnected; changes sync on reconnect.
-- **Rich text essentials** — headings, lists, links, code blocks, and formatting.
-- **Sharing** — invite collaborators by link with view or edit access.
+**Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS · Supabase Postgres · Zod
 
 ## Status
 
-Early development. The project structure, stack, and roadmap are being set up.
+Step 1 of the build plan is done: project scaffold, database schema and seed data,
+and the mock sign-in with a user switcher. Documents, the editor, sharing and
+import come next.
+
+## ⚠️ Authentication is mocked on purpose
+
+There are no passwords. The sign-in page lists three seeded users
+(Alice, Bob, Carol); picking one sets an httpOnly `uid` cookie holding that
+user's id. **Anyone can sign in as anyone. This is not secure** and is a
+deliberate scope cut for the demo. A real deployment would use Supabase Auth
+or an OAuth provider.
 
 ## Getting started
 
-Setup instructions will be added once the first version of the editor lands.
+Requirements: Node.js 18.18+ (20 or 22 recommended) and a free
+[Supabase](https://supabase.com) project.
 
-## Contributing
+1. **Create the database.** In the Supabase dashboard, open **SQL Editor** and run
+   [`supabase/schema.sql`](supabase/schema.sql), then
+   [`supabase/seed.sql`](supabase/seed.sql). Both scripts are safe to re-run.
+2. **Configure environment variables.**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from
+   **Project Settings → API**. These are server-only; never prefix them with `NEXT_PUBLIC_`.
+3. **Install and run.**
+   ```bash
+   npm install
+   npm run dev
+   ```
+   Open http://localhost:3000. You'll be sent to `/login`.
 
-Issues and pull requests are welcome. Please open an issue to discuss larger
-changes before starting work.
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server (Turbopack) |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no emit |
+
+## Security model
+
+- The browser never talks to Supabase. All database access runs on the server
+  with the service-role key ([`lib/db.ts`](lib/db.ts), guarded by `server-only`).
+- Row Level Security is enabled with no policies, so the public anon key
+  can't read or write anything.
+- Permission checks live in the API layer (added in later steps).
 
 ## License
 
