@@ -23,9 +23,9 @@ export function LoginForm({ users, next }: LoginFormProps) {
     setError(null);
     setPendingUser(user);
 
-    const failure = await signInAs(user.id);
-    if (failure) {
-      setError(failure);
+    const result = await signInAs(user.id);
+    if (!result.ok) {
+      setError(result.error);
       setPendingUser(null);
       return;
     }

@@ -62,9 +62,9 @@ export function UserSwitcher({ currentUser, users }: UserSwitcherProps) {
     setError(null);
     setTargetId(user.id);
 
-    const failure = await signInAs(user.id);
-    if (failure) {
-      setError(failure);
+    const result = await signInAs(user.id);
+    if (!result.ok) {
+      setError(result.error);
       setTargetId(null);
       return;
     }
@@ -79,9 +79,9 @@ export function UserSwitcher({ currentUser, users }: UserSwitcherProps) {
     setError(null);
     setSigningOut(true);
 
-    const failure = await signOut();
-    if (failure) {
-      setError(failure);
+    const result = await signOut();
+    if (!result.ok) {
+      setError(result.error);
       setSigningOut(false);
       return;
     }

@@ -8,9 +8,10 @@ for the full plan and scope.
 
 ## Status
 
-Steps 1–2 of the build plan are done: project scaffold, database schema and seed data,
+Steps 1–3 of the build plan are done: project scaffold, database schema and seed data,
 mock sign-in with a user switcher, and the documents API with a dashboard (create,
-list, rename, delete). The editor, sharing and import come next.
+list, rename, delete), and the rich-text editor with toolbar and autosave. Sharing
+and file import come next.
 
 ## ⚠️ Authentication is mocked on purpose
 

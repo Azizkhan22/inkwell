@@ -6,12 +6,12 @@ import { APP_NAME } from "@/lib/config";
 import "./globals.css";
 
 const body = Instrument_Sans({
-  variable: "--font-body",
+  variable: "--font-instrument-sans",
   subsets: ["latin"],
 });
 
 const display = Newsreader({
-  variable: "--font-display",
+  variable: "--font-newsreader",
   subsets: ["latin"],
   weight: ["500", "600"],
 });

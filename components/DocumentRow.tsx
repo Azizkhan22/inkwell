@@ -1,15 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { DocumentIcon, PencilIcon, TrashIcon } from "@/components/icons";
-import { deleteDocument, renameDocument } from "@/lib/api-client";
+import { deleteDocument, updateDocument, type ApiResult } from "@/lib/api-client";
+import { MAX_TITLE_LENGTH } from "@/lib/config";
 import { formatRelative } from "@/lib/format";
 import type { DocumentSummary } from "@/lib/types";
-import { MAX_TITLE_LENGTH } from "@/lib/config";
 
 type DocumentRowProps = {
   document: DocumentSummary;
@@ -31,11 +32,11 @@ export function DocumentRow({ document, shared = false }: DocumentRowProps) {
   }
 
   /** Runs the request; on success closes the dialog together with the refreshed list. */
-  function run(request: () => Promise<string | null>) {
+  function run(request: () => Promise<ApiResult>) {
     setError(null);
     startTransition(async () => {
-      const failure = await request();
-      if (failure) return setError(failure);
+      const result = await request();
+      if (!result.ok) return setError(result.error);
       startTransition(() => {
         setAction(null);
         router.refresh();
@@ -48,17 +49,23 @@ export function DocumentRow({ document, shared = false }: DocumentRowProps) {
     const title = String(new FormData(event.currentTarget).get("title") ?? "").trim();
     if (!title) return setError("Title can't be empty.");
     if (title === document.title) return setAction(null);
-    run(() => renameDocument(document.id, title));
+    run(() => updateDocument(document.id, { title }));
   }
 
   return (
-    <li className="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5">
+    <li className="relative flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-paper/60 sm:gap-4 sm:px-5">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
         <DocumentIcon className="size-5" />
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className="truncate font-display text-lg leading-snug font-medium text-ink">{document.title}</p>
+        {/* The link's ::after covers the whole row, so the row is one big click target. */}
+        <Link
+          href={`/docs/${document.id}`}
+          className="block truncate font-display text-lg leading-snug font-medium text-ink outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent"
+        >
+          {document.title}
+        </Link>
         <p className="truncate text-sm text-ink-muted">
           {shared && `${document.owner.name} · `}
           Edited{" "}
@@ -68,7 +75,7 @@ export function DocumentRow({ document, shared = false }: DocumentRowProps) {
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="relative z-10 flex shrink-0 items-center gap-1">
         <IconButton label={`Rename ${document.title}`} onClick={() => open("rename")}>
           <PencilIcon className="size-4" />
         </IconButton>

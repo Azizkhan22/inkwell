@@ -1,20 +1,25 @@
 // Browser-side helpers for calling our own API routes.
-// Each resolves to an error message to show the user, or null on success.
 
-async function send(method: string, url: string, body: unknown, fallback: string): Promise<string | null> {
+import type { DocumentSummary } from "@/lib/types";
+
+export type ApiResult<T = unknown> = { ok: true; data: T } | { ok: false; error: string };
+
+const NETWORK_ERROR = "Network error. Check your connection and try again.";
+
+async function send<T = unknown>(method: string, url: string, body: unknown, fallback: string): Promise<ApiResult<T>> {
   try {
     const response = await fetch(url, {
       method,
       headers: body === undefined ? undefined : { "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
-    if (response.ok) return null;
+    const data: unknown = response.status === 204 ? null : await response.json().catch(() => null);
+    if (response.ok) return { ok: true, data: data as T };
 
-    const data: unknown = await response.json().catch(() => null);
     const message = (data as { error?: unknown } | null)?.error;
-    return typeof message === "string" ? message : fallback;
+    return { ok: false, error: typeof message === "string" ? message : fallback };
   } catch {
-    return "Network error. Check your connection and try again.";
+    return { ok: false, error: NETWORK_ERROR };
   }
 }
 
@@ -24,10 +29,10 @@ export const signInAs = (userId: string) =>
 export const signOut = () => send("POST", "/api/logout", undefined, "Couldn't sign you out. Please try again.");
 
 export const createDocument = () =>
-  send("POST", "/api/documents", {}, "Couldn't create a document. Please try again.");
+  send<{ document: DocumentSummary }>("POST", "/api/documents", {}, "Couldn't create a document. Please try again.");
 
-export const renameDocument = (id: string, title: string) =>
-  send("PATCH", `/api/documents/${id}`, { title }, "Couldn't rename the document. Please try again.");
+export const updateDocument = (id: string, changes: { title?: string; content?: string }) =>
+  send("PATCH", `/api/documents/${id}`, changes, "Couldn't save your changes.");
 
 export const deleteDocument = (id: string) =>
   send("DELETE", `/api/documents/${id}`, undefined, "Couldn't delete the document. Please try again.");
