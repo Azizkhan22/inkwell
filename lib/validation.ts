@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { MAX_TITLE_LENGTH } from "@/lib/config";
+import type { User } from "@/lib/types";
 
 // Request body schemas. Shared by API routes and unit tests.
 
@@ -40,4 +41,21 @@ export const updateDocumentSchema = z
 /** First validation message, for `{ error }` responses. */
 export function firstIssue(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Invalid request.";
+}
+
+export const shareSchema = z.object({
+  email: z
+    .string({ error: "Enter an email address." })
+    .trim()
+    .toLowerCase()
+    .pipe(z.email({ error: "Enter a valid email address." })),
+});
+
+type ShareTarget = { ok: true; user: User } | { ok: false; status: number; message: string };
+
+/** Decides whether `target` (looked up by email, or null) can be given access by `ownerId`. */
+export function resolveShareTarget(ownerId: string, target: User | null): ShareTarget {
+  if (!target) return { ok: false, status: 404, message: "No one with that email has an account." };
+  if (target.id === ownerId) return { ok: false, status: 400, message: "You already own this document." };
+  return { ok: true, user: target };
 }

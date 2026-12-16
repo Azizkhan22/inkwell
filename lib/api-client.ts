@@ -1,6 +1,6 @@
 // Browser-side helpers for calling our own API routes.
 
-import type { DocumentSummary } from "@/lib/types";
+import type { DocumentSummary, User } from "@/lib/types";
 
 export type ApiResult<T = unknown> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -36,3 +36,12 @@ export const updateDocument = (id: string, changes: { title?: string; content?: 
 
 export const deleteDocument = (id: string) =>
   send("DELETE", `/api/documents/${id}`, undefined, "Couldn't delete the document. Please try again.");
+
+export const listShares = (documentId: string) =>
+  send<{ users: User[] }>("GET", `/api/documents/${documentId}/shares`, undefined, "Couldn't load who has access.");
+
+export const addShare = (documentId: string, email: string) =>
+  send<{ user: User }>("POST", `/api/documents/${documentId}/shares`, { email }, "Couldn't share the document.");
+
+export const removeShare = (documentId: string, userId: string) =>
+  send("DELETE", `/api/documents/${documentId}/shares/${userId}`, undefined, "Couldn't remove access.");

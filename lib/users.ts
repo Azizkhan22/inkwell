@@ -26,3 +26,15 @@ export async function getUserById(id: string): Promise<User | null> {
   if (error) throw new Error(`Failed to load user: ${error.message}`);
   return data;
 }
+
+/** Returns null when no user has this email. `email` must already be lowercased. */
+export async function findUserByEmail(email: string): Promise<User | null> {
+  const { data, error } = await db()
+    .from("users")
+    .select(USER_COLUMNS)
+    .eq("email", email)
+    .maybeSingle();
+
+  if (error) throw new Error(`Failed to look up user: ${error.message}`);
+  return data;
+}

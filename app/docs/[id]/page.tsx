@@ -36,7 +36,7 @@ export default async function DocumentPage({ params }: PageProps) {
   return (
     <>
       <AppHeader currentUser={user} users={users} />
-      <DocumentEditor key={document.id} document={document} isOwner={isOwner} />
+      <DocumentEditor key={document.id} document={document} isOwner={isOwner} users={users} />
     </>
   );
 }

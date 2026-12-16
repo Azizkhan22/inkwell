@@ -7,19 +7,23 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { Avatar } from "@/components/Avatar";
-import { CheckIcon, ChevronLeftIcon } from "@/components/icons";
+import { CheckIcon, ChevronLeftIcon, ShareIcon } from "@/components/icons";
+import { ShareDialog } from "@/components/ShareDialog";
 import { Toolbar } from "@/components/Toolbar";
 import { useAutosave, type SaveStatus } from "@/components/useAutosave";
 import { MAX_TITLE_LENGTH } from "@/lib/config";
-import type { DocumentDetail } from "@/lib/types";
+import type { DocumentDetail, User } from "@/lib/types";
 
 type DocumentEditorProps = {
   document: DocumentDetail;
   isOwner: boolean;
+  /** Every user, for the share dialog's email suggestions. */
+  users: User[];
 };
 
-export function DocumentEditor({ document, isOwner }: DocumentEditorProps) {
+export function DocumentEditor({ document, isOwner, users }: DocumentEditorProps) {
   const [title, setTitle] = useState(document.title);
+  const [sharing, setSharing] = useState(false);
 
   const editor = useEditor({
     extensions: [
@@ -73,8 +77,29 @@ export function DocumentEditor({ document, isOwner }: DocumentEditorProps) {
             {editor && <Toolbar editor={editor} />}
           </div>
           <SaveIndicator status={autosave.status} error={autosave.error} onRetry={saveNow} />
+          {isOwner && (
+            <button
+              type="button"
+              onClick={() => setSharing(true)}
+              className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-accent px-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3"
+            >
+              <ShareIcon className="size-4" />
+              <span className="hidden sm:inline">Share</span>
+              <span className="sr-only sm:hidden">Share</span>
+            </button>
+          )}
         </div>
       </div>
+
+      {isOwner && (
+        <ShareDialog
+          documentId={document.id}
+          owner={document.owner}
+          users={users}
+          open={sharing}
+          onClose={() => setSharing(false)}
+        />
+      )}
 
       <main id="main" className="mx-auto max-w-3xl px-3 pt-6 pb-24 sm:px-6 sm:pt-10">
         {!isOwner && (
