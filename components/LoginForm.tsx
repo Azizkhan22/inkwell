@@ -45,19 +45,19 @@ export function LoginForm({ users, next }: LoginFormProps) {
                 onClick={() => handleChoose(user)}
                 disabled={pendingUser !== null}
                 aria-describedby={`user-${user.id}-email`}
-                className="group flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 text-left transition-colors hover:border-indigo-300 hover:bg-indigo-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-slate-200 disabled:hover:bg-white"
+                className="group flex w-full items-center gap-3 rounded-xl border border-line bg-surface px-3 py-3 text-left transition-colors hover:border-accent/40 hover:bg-accent-soft/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-line disabled:hover:bg-surface"
               >
                 <Avatar name={user.name} seed={user.id} />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium text-slate-900">{user.name}</span>
-                  <span id={`user-${user.id}-email`} className="block truncate text-sm text-slate-500">
+                  <span className="block font-medium text-ink">{user.name}</span>
+                  <span id={`user-${user.id}-email`} className="block truncate text-sm text-ink-muted">
                     {user.email}
                   </span>
                 </span>
                 {isPending ? (
-                  <SpinnerIcon className="size-5 text-indigo-600" />
+                  <SpinnerIcon className="size-5 text-accent" />
                 ) : (
-                  <ChevronRightIcon className="size-5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600 group-disabled:translate-x-0" />
+                  <ChevronRightIcon className="size-5 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-accent group-disabled:translate-x-0" />
                 )}
               </button>
             </li>
@@ -71,7 +71,7 @@ export function LoginForm({ users, next }: LoginFormProps) {
       </p>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="mt-4 rounded-lg border border-danger/25 bg-danger-soft px-3 py-2 text-sm text-danger">
           {error}
         </p>
       )}

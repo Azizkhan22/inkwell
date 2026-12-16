@@ -1,38 +1,33 @@
 // Browser-side helpers for calling our own API routes.
+// Each resolves to an error message to show the user, or null on success.
 
-/** Reads `{ error }` from a failed API response, with a fallback message. */
-export async function errorMessageFrom(response: Response, fallback: string): Promise<string> {
+async function send(method: string, url: string, body: unknown, fallback: string): Promise<string | null> {
   try {
-    const body: unknown = await response.json();
-    if (body && typeof body === "object" && "error" in body && typeof body.error === "string") {
-      return body.error;
-    }
-  } catch {
-    // Not JSON (e.g. an HTML error page): use the fallback.
-  }
-  return fallback;
-}
-
-/** POST /api/login. Resolves to an error message, or null on success. */
-export async function signInAs(userId: string): Promise<string | null> {
-  try {
-    const response = await fetch("/api/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId }),
+    const response = await fetch(url, {
+      method,
+      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
     });
-    return response.ok ? null : await errorMessageFrom(response, "Couldn't sign you in. Please try again.");
+    if (response.ok) return null;
+
+    const data: unknown = await response.json().catch(() => null);
+    const message = (data as { error?: unknown } | null)?.error;
+    return typeof message === "string" ? message : fallback;
   } catch {
     return "Network error. Check your connection and try again.";
   }
 }
 
-/** POST /api/logout. Resolves to an error message, or null on success. */
-export async function signOut(): Promise<string | null> {
-  try {
-    const response = await fetch("/api/logout", { method: "POST" });
-    return response.ok ? null : "Couldn't sign you out. Please try again.";
-  } catch {
-    return "Network error. Check your connection and try again.";
-  }
-}
+export const signInAs = (userId: string) =>
+  send("POST", "/api/login", { userId }, "Couldn't sign you in. Please try again.");
+
+export const signOut = () => send("POST", "/api/logout", undefined, "Couldn't sign you out. Please try again.");
+
+export const createDocument = () =>
+  send("POST", "/api/documents", {}, "Couldn't create a document. Please try again.");
+
+export const renameDocument = (id: string, title: string) =>
+  send("PATCH", `/api/documents/${id}`, { title }, "Couldn't rename the document. Please try again.");
+
+export const deleteDocument = (id: string) =>
+  send("DELETE", `/api/documents/${id}`, undefined, "Couldn't delete the document. Please try again.");

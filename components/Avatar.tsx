@@ -1,12 +1,12 @@
 // Initials avatar with a stable color per user. No client JS needed.
 
 const COLORS = [
-  "bg-indigo-100 text-indigo-800",
-  "bg-emerald-100 text-emerald-800",
-  "bg-amber-100 text-amber-900",
-  "bg-rose-100 text-rose-800",
-  "bg-sky-100 text-sky-800",
-  "bg-violet-100 text-violet-800",
+  "bg-[#e6ecf3] text-[#2d4b78]", // ink blue
+  "bg-[#e4ece2] text-[#3d5a3a]", // sage
+  "bg-[#f3e8d4] text-[#7a5418]", // ochre
+  "bg-[#f4e2dc] text-[#8a3b2a]", // clay
+  "bg-[#e0ecee] text-[#2f5d63]", // teal
+  "bg-[#ebe3ee] text-[#5b3d6b]", // plum
 ] as const;
 
 const SIZES = {

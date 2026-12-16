@@ -104,7 +104,7 @@ export function UserSwitcher({ currentUser, users }: UserSwitcherProps) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="flex items-center gap-2 rounded-full py-1 pr-2 pl-1 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        className="flex items-center gap-2 rounded-full py-1 pr-2 pl-1 text-sm font-medium text-ink transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Avatar name={currentUser.name} seed={currentUser.id} size="sm" />
         <span className="max-w-32 truncate">
@@ -112,24 +112,24 @@ export function UserSwitcher({ currentUser, users }: UserSwitcherProps) {
           {currentUser.name}
         </span>
         {busy ? (
-          <SpinnerIcon className="size-4 text-slate-500" />
+          <SpinnerIcon className="size-4 text-ink-muted" />
         ) : (
-          <ChevronDownIcon className={`size-4 text-slate-500 transition-transform ${open ? "rotate-180" : ""}`} />
+          <ChevronDownIcon className={`size-4 text-ink-muted transition-transform ${open ? "rotate-180" : ""}`} />
         )}
       </button>
 
       <div
         id={panelId}
         hidden={!open}
-        className="absolute right-0 z-20 mt-2 w-72 origin-top-right rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg ring-1 ring-black/5"
+        className="absolute right-0 z-20 mt-2 w-72 origin-top-right rounded-xl border border-line bg-surface p-1.5 shadow-lg ring-1 ring-ink/5"
       >
         <div className="px-2.5 pt-1.5 pb-2.5">
-          <p className="text-xs font-medium text-slate-500">Signed in as</p>
-          <p className="truncate text-sm font-medium text-slate-900">{currentUser.email}</p>
+          <p className="text-xs font-medium text-ink-muted">Signed in as</p>
+          <p className="truncate text-sm font-medium text-ink">{currentUser.email}</p>
         </div>
 
-        <div className="border-t border-slate-100 pt-1.5">
-          <p id={`${panelId}-label`} className="px-2.5 py-1 text-xs font-medium text-slate-500">
+        <div className="border-t border-line pt-1.5">
+          <p id={`${panelId}-label`} className="px-2.5 py-1 text-xs font-medium text-ink-muted">
             Switch user
           </p>
           <ul role="list" aria-labelledby={`${panelId}-label`}>
@@ -143,15 +143,15 @@ export function UserSwitcher({ currentUser, users }: UserSwitcherProps) {
                     onClick={() => handleSwitch(user)}
                     disabled={isCurrent || busy}
                     aria-current={isCurrent ? "true" : undefined}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-default disabled:hover:bg-transparent"
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-ink transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:hover:bg-transparent"
                   >
                     <Avatar name={user.name} seed={user.id} size="sm" />
                     <span className="min-w-0 flex-1 truncate">
                       {user.name}
                       {isCurrent && <span className="sr-only"> (current)</span>}
                     </span>
-                    {isCurrent && <CheckIcon className="size-4 text-indigo-600" />}
-                    {isTarget && <SpinnerIcon className="size-4 text-indigo-600" />}
+                    {isCurrent && <CheckIcon className="size-4 text-accent" />}
+                    {isTarget && <SpinnerIcon className="size-4 text-accent" />}
                   </button>
                 </li>
               );
@@ -159,12 +159,12 @@ export function UserSwitcher({ currentUser, users }: UserSwitcherProps) {
           </ul>
         </div>
 
-        <div className="mt-1.5 border-t border-slate-100 pt-1.5">
+        <div className="mt-1.5 border-t border-line pt-1.5">
           <button
             type="button"
             onClick={handleSignOut}
             disabled={busy}
-            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-ink transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
             <span className="flex size-7 items-center justify-center">
               {signingOut ? <SpinnerIcon className="size-4" /> : <SignOutIcon className="size-4" />}
@@ -174,7 +174,7 @@ export function UserSwitcher({ currentUser, users }: UserSwitcherProps) {
         </div>
 
         {error && (
-          <p role="alert" className="mx-1 mt-1.5 mb-1 rounded-lg bg-red-50 px-2.5 py-2 text-sm text-red-700">
+          <p role="alert" className="mx-1 mt-1.5 mb-1 rounded-lg bg-danger-soft px-2.5 py-2 text-sm text-danger">
             {error}
           </p>
         )}

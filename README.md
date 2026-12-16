@@ -8,9 +8,9 @@ for the full plan and scope.
 
 ## Status
 
-Step 1 of the build plan is done: project scaffold, database schema and seed data,
-and the mock sign-in with a user switcher. Documents, the editor, sharing and
-import come next.
+Steps 1–2 of the build plan are done: project scaffold, database schema and seed data,
+mock sign-in with a user switcher, and the documents API with a dashboard (create,
+list, rename, delete). The editor, sharing and import come next.
 
 ## ⚠️ Authentication is mocked on purpose
 
@@ -57,7 +57,8 @@ Requirements: Node.js 18.18+ (20 or 22 recommended) and a free
   with the service-role key ([`lib/db.ts`](lib/db.ts), guarded by `server-only`).
 - Row Level Security is enabled with no policies, so the public anon key
   can't read or write anything.
-- Permission checks live in the API layer (added in later steps).
+- Every API route checks permissions on the server ([`lib/access.ts`](lib/access.ts)).
+  Documents you can't view return 404, so their ids don't leak.
 
 ## License
 

@@ -1,11 +1,37 @@
 @import "tailwindcss";
 
+/*
+ * Inkwell palette: warm paper, dark ink, one fountain-pen blue accent.
+ * Body text colors keep at least 4.5:1 contrast on both paper and surface.
+ */
+@theme {
+  --color-paper: #f6f3ec; /* page background */
+  --color-surface: #fffdf8; /* cards, menus, dialogs */
+  --color-line: #e5dfd3; /* borders and dividers */
+  --color-line-strong: #d3cab9;
+
+  --color-ink: #24211c; /* primary text */
+  --color-ink-muted: #5f594f; /* secondary text */
+  --color-ink-subtle: #948c7f; /* icons and decoration only, not text */
+
+  --color-accent: #2d4b78; /* links, primary buttons, focus */
+  --color-accent-hover: #233d63;
+  --color-accent-soft: #e8edf4;
+
+  --color-danger: #a33d2c;
+  --color-danger-hover: #882f20;
+  --color-danger-soft: #f8e9e5;
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-serif, Georgia, serif;
 }
 
 :root {
-  /* The UI is designed light-only for now; keep native controls consistent with it. */
   color-scheme: light;
+}
+
+::selection {
+  background: var(--color-accent-soft);
 }
