@@ -36,7 +36,7 @@ export function ImportButton() {
   }
 
   return (
-    <div className="flex flex-col items-end gap-1.5">
+    <div className="flex flex-col items-start gap-1.5 sm:items-end">
       <input
         ref={input}
         type="file"
@@ -52,7 +52,7 @@ export function ImportButton() {
       </Button>
       <p className="text-xs text-ink-muted">{IMPORT_HINT}</p>
       {error && (
-        <p role="alert" className="max-w-xs text-right text-sm text-danger">
+        <p role="alert" className="max-w-xs text-sm text-danger sm:text-right">
           {error}
         </p>
       )}

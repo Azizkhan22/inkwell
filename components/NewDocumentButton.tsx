@@ -23,7 +23,7 @@ export function NewDocumentButton() {
   }
 
   return (
-    <div className="flex flex-col items-end gap-2">
+    <div className="flex flex-col items-start gap-2 sm:items-end">
       <Button pending={pending} onClick={handleClick}>
         {!pending && <PlusIcon className="size-4" />}
         New document
